@@ -7,7 +7,7 @@
 
 ## About
 
-This repository hosts the academic research portfolio of **Alexey Zabegin**, Senior AI Engineer at HautAI, Tallinn, Estonia.
+This repository hosts the academic research portfolio of **Alexey Zabegin**, Senior AI Engineer.
 
 The portfolio presents published research in artificial intelligence, distributed systems, software engineering, cache consistency, and failure diagnosis.
 
