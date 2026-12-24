@@ -6,89 +6,166 @@
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
 
-  <title>Alexey Zabegin | Research Publication</title>
+  <title>Alexey Zabegin | Research Publications</title>
 
   <meta name="description"
-        content="Research by Alexey Zabegin on failure
-        localization in AI agent pipelines.">
+        content="Research publications by Alexey Zabegin
+        in distributed systems, artificial intelligence,
+        cache consistency and software engineering.">
 
-  <meta name="citation_title"
-        content="Localizing failures in AI agent pipelines with structured execution traces">
-  <meta name="citation_author"
-        content="Alexey Zabegin">
-  <meta name="citation_publication_date"
-        content="2026/04/30">
-  <meta name="citation_journal_title"
-        content="American Impact Review">
-  <meta name="citation_doi"
-        content="10.66308/air.e69362342">
+  <meta name="author" content="Alexey Zabegin">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title"
+        content="Alexey Zabegin | Research Publications">
+  <meta property="og:description"
+        content="Academic research portfolio covering
+        distributed systems, AI and software engineering.">
+  <meta property="og:url"
+        content="https://zabaled.github.io/my-publications/">
 
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --primary: #12355b;
+      --accent: #1766ae;
+      --background: #f3f6fa;
+      --text: #243247;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      color: #1c2938;
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
       line-height: 1.7;
+    }
+
+    a {
+      color: var(--accent);
     }
 
     header {
       background: linear-gradient(
-        120deg, #102b50, #245b91
+        125deg, #102942, #184d7b, #2678b6
       );
-      color: white;
+      color: #fff;
+      padding: 75px 20px 85px;
       text-align: center;
-      padding: 65px 20px;
     }
 
     header h1 {
-      font-size: 38px;
-      margin: 0 0 10px;
+      font-size: clamp(32px, 5vw, 48px);
+      margin: 0 0 12px;
+      letter-spacing: -1px;
     }
 
     header p {
-      opacity: .9;
-      margin: 4px;
+      margin: 5px 0;
+      color: #dce9f7;
+    }
+
+    .subtitle {
+      font-size: 19px;
+      font-weight: 500;
+    }
+
+    nav {
+      margin-top: 25px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.4);
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      background: rgba(255,255,255,.15);
     }
 
     main {
-      max-width: 950px;
-      margin: -25px auto 50px;
-      padding: 0 18px;
+      max-width: 1050px;
+      margin: -35px auto 60px;
+      padding: 0 20px;
+      position: relative;
     }
 
     .card {
       background: white;
       border-radius: 16px;
-      padding: 34px;
-      margin-bottom: 24px;
-      box-shadow: 0 5px 24px
-        rgba(0,0,0,.07);
+      padding: 35px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 25px rgba(20,40,70,.06);
+      border: 1px solid var(--border);
+    }
+
+    .section-heading {
+      margin: 0 0 22px;
+      font-size: 25px;
+      color: var(--primary);
+    }
+
+    h2 {
+      font-size: 25px;
+      line-height: 1.4;
+      color: var(--primary);
+      margin: 16px 0;
+    }
+
+    h3 {
+      font-size: 18px;
+      margin-top: 25px;
+      color: #174875;
     }
 
     .tag {
       display: inline-block;
-      background: #e5f0ff;
-      color: #1457a0;
-      padding: 5px 13px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: bold;
+      font-size: 12px;
+      font-weight: 700;
+      color: #14528b;
+      background: #e8f2ff;
+      padding: 6px 13px;
+      border-radius: 30px;
+      letter-spacing: .3px;
     }
-
-    h2 {
-      font-size: 27px;
-      line-height: 1.4;
-      color: #102b50;
-    }
-
-    h3 { color: #183e6b; }
 
     .meta {
-      color: #5d6875;
-      font-size: 15px;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 6px 0;
+    }
+
+    .publication {
+      border-left: 4px solid var(--accent);
+    }
+
+    .publication-number {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .doi {
+      overflow-wrap: anywhere;
+      font-size: 14px;
     }
 
     .buttons {
@@ -100,154 +177,526 @@
 
     .btn {
       display: inline-block;
-      padding: 12px 22px;
+      padding: 12px 20px;
       border-radius: 8px;
-      background: #155ba5;
+      background: var(--accent);
       color: white;
       text-decoration: none;
-      font-weight: bold;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background .2s;
     }
 
-    .btn:hover { background: #0c407a; }
+    .btn:hover {
+      background: #104c84;
+    }
 
     .btn.secondary {
-      background: #e9f0fa;
-      color: #174b81;
+      color: #14528b;
+      background: #eaf2fc;
+    }
+
+    .btn.secondary:hover {
+      background: #d8e8fa;
     }
 
     .details {
       display: grid;
       grid-template-columns:
-        repeat(auto-fit, minmax(180px, 1fr));
+        repeat(auto-fit, minmax(190px, 1fr));
       gap: 15px;
+      margin-top: 20px;
     }
 
     .detail {
-      background: #f5f8fd;
-      padding: 17px;
+      padding: 18px;
+      background: #f5f8fc;
       border-radius: 10px;
     }
 
     .detail small {
+      color: var(--muted);
       display: block;
-      color: #687789;
+      margin-bottom: 5px;
+      font-size: 12px;
     }
 
-    a { color: #145da0; }
+    .detail strong {
+      font-size: 15px;
+    }
+
+    .keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .keyword {
+      background: #eef3f8;
+      color: #34516e;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    .citation {
+      padding: 18px;
+      background: #f7f9fc;
+      border-left: 3px solid #9aacc2;
+      border-radius: 7px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 15px 25px;
+    }
+
+    .stat strong {
+      font-size: 32px;
+      display: block;
+      color: var(--accent);
+    }
+
+    .stat span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .author-role {
+      font-size: 16px;
+      font-weight: 500;
+      color: #34516e;
+      margin-top: 5px;
+    }
 
     footer {
       text-align: center;
-      padding: 26px;
-      color: #667;
+      padding: 35px 20px;
+      color: #64748b;
       font-size: 14px;
     }
 
+    footer a {
+      text-decoration: none;
+    }
+
     @media (max-width: 600px) {
-      header h1 { font-size: 30px; }
-      .card { padding: 22px; }
-      h2 { font-size: 23px; }
+      header {
+        padding: 55px 15px 70px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      h2 {
+        font-size: 21px;
+      }
+
+      main {
+        padding: 0 12px;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
     }
   </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
   <h1>Alexey Zabegin</h1>
-  <p>Senior AI Engineer | HautAI</p>
-  <p>Tallinn, Estonia</p>
-  <p>Research Publications</p>
+
+  <p class="subtitle">
+    Research Publications
+  </p>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#publications">Publications</a>
+    <a href="#research">Research Areas</a>
+    <a href="#contact">Author</a>
+  </nav>
 </header>
 
 <main>
 
-  <section class="card">
+<!-- ABOUT -->
 
-    <span class="tag">
-      Peer-Reviewed Research
+<section class="card" id="about">
+
+  <h2 class="section-heading">
+    About This Research Portfolio
+  </h2>
+
+  <p>
+    Welcome to the academic research portfolio
+    of <strong>Alexey Zabegin</strong>.
+  </p>
+
+  <p>
+    This website presents published research
+    in distributed systems, artificial intelligence,
+    software engineering, cache consistency,
+    and automated failure diagnosis.
+  </p>
+
+  <p>
+    Each publication includes bibliographic
+    information, a research overview, key
+    contributions, and links to the official
+    journal record.
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong>2</strong>
+      <span>Research Publications</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- PUBLICATIONS -->
+
+<section id="publications">
+
+  <div class="card">
+    <h2 class="section-heading">
+      Published Research
+    </h2>
+
+    <p>
+      Journal publications and research
+      contributions.
+    </p>
+  </div>
+
+  <!-- PUBLICATION 1 -->
+
+  <article class="card publication">
+
+    <span class="publication-number">
+      PUBLICATION 01
     </span>
 
+    <p>
+      <span class="tag">
+        Distributed Systems · 2026
+      </span>
+    </p>
+
     <h2>
-      Localizing failures in AI agent
-      pipelines with structured execution traces
+      Distributed Cache Invalidation Method
+      with a Bounded Data Staleness Guarantee
     </h2>
 
     <p class="meta">
-      Alexey Zabegin
+      <strong>Author:</strong> Alexey Zabegin
     </p>
 
     <p class="meta">
-      American Impact Review |
-      Published April 30, 2026
+      <strong>Journal:</strong>
+      European Journal of Technical and
+      Natural Sciences
+    </p>
+
+    <p class="meta">
+      <strong>Publication:</strong>
+      2026 · Issue No. 6 · Pages 12–19
+    </p>
+
+    <p class="doi">
+      <strong>DOI:</strong>
+      <a href="https://doi.org/10.29013/EJTNS-26-6-12-19"
+         target="_blank" rel="noopener noreferrer">
+        10.29013/EJTNS-26-6-12-19
+      </a>
+    </p>
+
+    <h3>Research Overview</h3>
+
+    <p>
+      This research addresses data consistency
+      in distributed cache systems used in
+      high-load software applications.
     </p>
 
     <p>
-      <strong>DOI:</strong>
-      <a href="https://doi.org/10.66308/air.e69362342"
-         target="_blank" rel="noopener">
-        10.66308/air.e69362342
-      </a>
+      The proposed method combines monotonic
+      object versioning, event-driven cache
+      invalidation, and time-bounded cache reads.
     </p>
+
+    <p>
+      The study establishes mathematical
+      conditions under which a specified
+      data staleness bound can be maintained,
+      including scenarios involving message
+      delays and losses.
+    </p>
+
+    <p>
+      An architectural implementation
+      using Redis and Apache Kafka is described.
+    </p>
+
+    <h3>Key Contributions</h3>
+
+    <ul>
+      <li>
+        A cache invalidation method combining
+        object versioning, invalidation events,
+        and time-bounded reads.
+      </li>
+
+      <li>
+        Mathematical conditions for maintaining
+        bounded data staleness.
+      </li>
+
+      <li>
+        Analysis of concurrent operations
+        and delayed or lost invalidation events.
+      </li>
+
+      <li>
+        An architectural implementation
+        approach using Redis and Apache Kafka.
+      </li>
+
+      <li>
+        Analytical comparison of cache
+        invalidation mechanisms and limitations.
+      </li>
+    </ul>
+
+    <h3>Research Keywords</h3>
+
+    <div class="keywords">
+      <span class="keyword">Distributed Caching</span>
+      <span class="keyword">Cache Invalidation</span>
+      <span class="keyword">Data Consistency</span>
+      <span class="keyword">Bounded Staleness</span>
+      <span class="keyword">Redis</span>
+      <span class="keyword">Apache Kafka</span>
+      <span class="keyword">High-Load Systems</span>
+    </div>
+
+    <h3>Publication Details</h3>
+
+    <div class="details">
+
+      <div class="detail">
+        <small>Author</small>
+        <strong>Alexey Zabegin</strong>
+      </div>
+
+      <div class="detail">
+        <small>Journal</small>
+        <strong>
+          European Journal of Technical
+          and Natural Sciences
+        </strong>
+      </div>
+
+      <div class="detail">
+        <small>Year / Issue</small>
+        <strong>2026 / No. 6</strong>
+      </div>
+
+      <div class="detail">
+        <small>Pages</small>
+        <strong>12–19</strong>
+      </div>
+
+    </div>
+
+    <h3>How to Cite</h3>
+
+    <div class="citation">
+      Zabegin, A. (2026).
+      Distributed cache invalidation method
+      with a bounded data staleness guarantee.
+      <em>European Journal of Technical
+      and Natural Sciences</em>,
+      (6), 12–19.
+      https://doi.org/10.29013/EJTNS-26-6-12-19
+    </div>
 
     <div class="buttons">
 
       <a class="btn"
-         href="https://americanimpactreview.com/article/e69362342"
-         target="_blank" rel="noopener">
+         href="https://ppublishing.org/archive/publication/2453-distributed-cache-invalidation-method-with-a-"
+         target="_blank" rel="noopener noreferrer">
         Read Publication
       </a>
 
       <a class="btn secondary"
-         href="https://americanimpactreview.com/article/e69362342"
-         target="_blank" rel="noopener">
-        View Article &amp; PDF
+         href="https://doi.org/10.29013/EJTNS-26-6-12-19"
+         target="_blank" rel="noopener noreferrer">
+        Official DOI
       </a>
 
       <a class="btn secondary"
-         href="https://doi.org/10.66308/air.e69362342"
-         target="_blank" rel="noopener">
-        DOI Link
+         href="https://ppublishing.org/edition/the-european-journal-of-technical-and-natural-scie"
+         target="_blank" rel="noopener noreferrer">
+        Journal Website
       </a>
 
     </div>
 
-  </section>
+  </article>
 
-  <section class="card">
+  <!-- PUBLICATION 2 -->
 
-    <h3>Abstract</h3>
+  <article class="card publication">
+
+    <span class="publication-number">
+      PUBLICATION 02
+    </span>
 
     <p>
-      This research examines failure localization
-      in AI agent pipelines using structured
-      execution traces.
+      <span class="tag">
+        Artificial Intelligence · 2026
+      </span>
+    </p>
+
+    <h2>
+      Localizing Failures in AI Agent
+      Pipelines with Structured Execution Traces
+    </h2>
+
+    <p class="meta">
+      <strong>Author:</strong> Alexey Zabegin
+    </p>
+
+    <p class="meta">
+      <strong>Journal:</strong>
+      American Impact Review
+    </p>
+
+    <p class="meta">
+      <strong>Published:</strong>
+      April 30, 2026
+    </p>
+
+    <p class="doi">
+      <strong>DOI:</strong>
+      <a href="https://doi.org/10.66308/air.e69362342"
+         target="_blank" rel="noopener noreferrer">
+        10.66308/air.e69362342
+      </a>
+    </p>
+
+    <h3>Research Overview</h3>
+
+    <p>
+      This research investigates failure
+      localization in AI agent pipelines
+      using structured execution traces.
+    </p>
+
+    <p>
+      Failures in large language model
+      applications may become visible
+      several steps after the originating
+      error, making diagnosis challenging.
     </p>
 
     <p>
       The study evaluates whether preserving
-      execution-trace field identities improves
-      the ability to identify failure locations
-      compared with flattened textual
-      representations.
+      structured execution-trace field identities
+      improves failure localization compared
+      with flattened textual representations.
     </p>
+
+    <h3>Research Dataset</h3>
+
+    <ul>
+      <li>
+        <strong>219</strong> failed agent executions
+      </li>
+      <li>
+        <strong>5,936</strong> candidate steps
+      </li>
+      <li>
+        <strong>173</strong> task groups
+      </li>
+      <li>
+        <strong>3</strong> AI agent systems
+      </li>
+      <li>
+        <strong>5</strong> task-grouped evaluation folds
+      </li>
+    </ul>
+
+    <h3>Key Findings</h3>
+
+    <ul>
+      <li>
+        Separate-field encoding achieved
+        24.7% exact Top-1 localization accuracy.
+      </li>
+
+      <li>
+        Flat representation achieved
+        23.3% exact Top-1 accuracy.
+      </li>
+
+      <li>
+        Top-3 coverage increased from
+        46.6% to 50.7%.
+      </li>
+
+      <li>
+        A combined ranking method placed
+        the annotated failure step within
+        the selected quarter of records
+        in 67.6% of traces.
+      </li>
+
+      <li>
+        Field separation alone did not
+        demonstrate a clear improvement
+        in exact failure localization.
+      </li>
+    </ul>
 
     <p>
-      The evaluation includes 219 failed
-      executions and 5,936 candidate steps
-      across three AI agent systems.
+      The findings support structured
+      execution traces for lightweight
+      diagnostic triage without establishing
+      a clear advantage for field separation
+      in exact localization.
     </p>
 
-    <p>
-      The findings indicate that structured
-      execution traces can support lightweight
-      diagnostic triage, while the benefit
-      of separate-field encoding for exact
-      failure localization remains uncertain.
-    </p>
+    <h3>Research Keywords</h3>
 
-  </section>
-
-  <section class="card">
+    <div class="keywords">
+      <span class="keyword">AI Agents</span>
+      <span class="keyword">LLMs</span>
+      <span class="keyword">Failure Localization</span>
+      <span class="keyword">Execution Traces</span>
+      <span class="keyword">Observability</span>
+      <span class="keyword">Software Engineering</span>
+      <span class="keyword">Diagnostic Triage</span>
+    </div>
 
     <h3>Publication Details</h3>
 
@@ -275,45 +724,146 @@
 
     </div>
 
-  </section>
+    <h3>How to Cite</h3>
 
-  <section class="card">
-
-    <h3>Research Keywords</h3>
-
-    <p>
-      AI Agents · Failure Localization ·
-      Execution Traces · Software Engineering ·
-      Observability · Diagnostic Triage ·
-      Reproducible Evaluation
-    </p>
-
-  </section>
-
-  <section class="card">
-
-    <h3>Citation</h3>
-
-    <p>
+    <div class="citation">
       Zabegin, A. (2026).
-      Localizing failures in AI agent
-      pipelines with structured execution traces.
-      <em>American Impact Review.</em>
-    </p>
+      Localizing failures in AI agent pipelines
+      with structured execution traces.
+      <em>American Impact Review</em>.
+      https://doi.org/10.66308/air.e69362342
+    </div>
 
-    <p>
-      <a href="https://doi.org/10.66308/air.e69362342">
-        https://doi.org/10.66308/air.e69362342
+    <div class="buttons">
+
+      <a class="btn"
+         href="https://americanimpactreview.com/article/e69362342"
+         target="_blank" rel="noopener noreferrer">
+        Read Publication
       </a>
-    </p>
 
-  </section>
+      <a class="btn secondary"
+         href="https://doi.org/10.66308/air.e69362342"
+         target="_blank" rel="noopener noreferrer">
+        Official DOI
+      </a>
+
+      <a class="btn secondary"
+         href="https://americanimpactreview.com/article/e69362342"
+         target="_blank" rel="noopener noreferrer">
+        Article &amp; PDF
+      </a>
+
+    </div>
+
+  </article>
+
+</section>
+
+<!-- RESEARCH AREAS -->
+
+<section class="card" id="research">
+
+  <h2 class="section-heading">
+    Research Areas
+  </h2>
+
+  <div class="details">
+
+    <div class="detail">
+      <h3>Distributed Systems</h3>
+
+      <p>
+        Distributed caching, cache invalidation,
+        data consistency, bounded staleness,
+        and high-load architectures.
+      </p>
+    </div>
+
+    <div class="detail">
+      <h3>Artificial Intelligence</h3>
+
+      <p>
+        Large language models, AI agent systems,
+        execution tracing, automated diagnostics,
+        and failure localization.
+      </p>
+    </div>
+
+    <div class="detail">
+      <h3>Software Engineering</h3>
+
+      <p>
+        Reliability, observability,
+        distributed architectures,
+        and reproducible evaluation.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- AUTHOR -->
+
+<section class="card" id="contact">
+
+  <h2 class="section-heading">
+    About the Author
+  </h2>
+
+  <h3>Alexey Zabegin</h3>
+
+  <p class="author-role">
+    Senior AI Engineer /
+    Senior Software Engineer /
+    Team Lead
+  </p>
+
+  <p>
+    Research interests include artificial
+    intelligence, distributed systems,
+    software engineering, system reliability,
+    and data consistency.
+  </p>
+
+  <div class="buttons">
+
+    <a class="btn"
+       href="https://github.com/zabaled"
+       target="_blank" rel="noopener noreferrer">
+      GitHub Profile
+    </a>
+
+    <a class="btn secondary"
+       href="https://github.com/zabaled/my-publications"
+       target="_blank" rel="noopener noreferrer">
+      Research Repository
+    </a>
+
+  </div>
+
+</section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-  © 2026 Alexey Zabegin |
-  Research Publications
+  <p>
+    © 2026 Alexey Zabegin.
+    Research Publications.
+  </p>
+
+  <p>
+    Hosted on GitHub Pages.
+  </p>
+
+  <p>
+    <a href="https://github.com/zabaled/my-publications">
+      View Source Repository
+    </a>
+  </p>
 </footer>
 
 </body>
